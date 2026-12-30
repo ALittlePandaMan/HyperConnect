@@ -1,0 +1,10 @@
+[package]
+name="hc-nearby"
+version.workspace=true
+license.workspace=true
+edition.workspace=true
+
+[dependencies]
+windows={version="0.62.2",features=["Foundation","Storage_Streams","Devices_Bluetooth_Advertisement","Devices_Radios","Win32_System_WinRT"]}
+anyhow="1"
+uuid={version="1",features=["v4"]}

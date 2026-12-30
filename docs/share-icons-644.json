@@ -1,0 +1,66 @@
+{
+  "entry": "dist/assets/index-Gip6Zao7.js",
+  "sourceSha256": "ec05885695a2d050012d057b699155d63403f9d28c5f81622230ae3053958422",
+  "data": {
+    "file": {
+      "token": "Uht",
+      "start": 1657796,
+      "length": 2121,
+      "svg_sha256": "4f5a7280bfa393be2a92fa10c6cd62e5fd0f848e4beea0e83b6f95d7b02f5af2"
+    },
+    "word": {
+      "token": "$ht",
+      "start": 1661984,
+      "length": 2284,
+      "svg_sha256": "947ea7d4fa1778fac602b457a61f43386e1e950c3f767b3dfb600b477ed16241"
+    },
+    "excel": {
+      "token": "Oht",
+      "start": 1641285,
+      "length": 2321,
+      "svg_sha256": "944905f1e2a55fad87f57d681b23f784878e102d647641e1ce03d84d406ad218"
+    },
+    "ppt": {
+      "token": "Hht",
+      "start": 1652412,
+      "length": 3036,
+      "svg_sha256": "ee3fbaa829a4e4c00b5983c8de35a4c966511bb158b82787338e9786edc9c00f"
+    },
+    "pdf": {
+      "token": "jht",
+      "start": 1645878,
+      "length": 2431,
+      "svg_sha256": "e2365417b8423d895764b21e6336276592459393f04a6e3b4a34c6396d229b40"
+    },
+    "picture": {
+      "token": "N2e",
+      "start": 1648310,
+      "length": 4101,
+      "svg_sha256": "69e128cbe8e79b262cba68a42b913df34dd89bf8be3d4e640bcbffabbc683cf2"
+    },
+    "music": {
+      "token": "Fht",
+      "start": 1643607,
+      "length": 2270,
+      "svg_sha256": "6335cd4bb62336ca9bf98404f0de0e1b6f7b7a9eff4d9ccdb20af4effea97418"
+    },
+    "video": {
+      "token": "zht",
+      "start": 1659918,
+      "length": 2065,
+      "svg_sha256": "be8ec2d97ae0dfaf5cf3447a045f6cc1afa35dec40c56ad0fe319b1212690055"
+    },
+    "zip": {
+      "token": "Vht",
+      "start": 1664269,
+      "length": 5042,
+      "svg_sha256": "0977518ddc2484d39ef770b3ee11ddea3b4b369cb32b57a91f121d5ae8845381"
+    },
+    "txt": {
+      "token": "Bht",
+      "start": 1655449,
+      "length": 2346,
+      "svg_sha256": "213ff32a64e08a568b78688e34cc87fd6e6a2eb578f3fa48b49de4e78bea95ea"
+    }
+  }
+}

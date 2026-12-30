@@ -1,0 +1,15 @@
+[package]
+name = "hc-cloud"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+hc-core = { path = "../hc-core" }
+sha1 = "0.10.7"
+tempfile = "3"
+image = { version = "0.25.10", default-features = false, features = ["jpeg", "png", "webp"] }
+uuid={version="1",features=["v4"]}
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = { version = "1.0.157", features = ["raw_value"] }
+thiserror = "2.0.21"

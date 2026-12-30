@@ -1,0 +1,16 @@
+[package]
+name = "hc-clipboard"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+sha2="0.10"
+
+[target.'cfg(windows)'.dependencies]
+image = {version="0.25.10", default-features=false, features=["bmp","png","jpeg","webp"]}
+tempfile = "3"
+windows-sys = {version="0.61.2",features=["Win32_Foundation","Win32_Storage_FileSystem","Win32_System_DataExchange","Win32_System_LibraryLoader","Win32_System_Memory","Win32_System_Ole","Win32_System_WindowsProgramming","Win32_UI_WindowsAndMessaging"]}
+
+[target.'cfg(windows)'.dev-dependencies]
+windows-sys = {version="0.61.2", features=["Win32_UI_Shell"]}

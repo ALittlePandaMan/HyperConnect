@@ -1,0 +1,17 @@
+[package]
+name = "hc-transport"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+kcp="0.6"
+hc-core = { path = "../hc-core" }
+hc-identity = { path = "../hc-identity" }
+hc-protocol = { path = "../hc-protocol" }
+thiserror = "2.0.21"
+tokio = { version = "1.54.1", features = ["io-util", "macros", "net", "rt", "sync", "time"] }
+
+[dev-dependencies]
+hc-identity = { path = "../hc-identity", features = ["test-utils"] }
+tokio = { version = "1.54.1", features = ["macros", "rt-multi-thread", "time"] }

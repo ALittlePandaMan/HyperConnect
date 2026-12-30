@@ -1,0 +1,26 @@
+[workspace]
+exclude = ["vendor/mi-lan","vendor/mi-proto", "crates/hc-audio-receiver/vendor/mi-channel"]
+resolver = "2"
+members = [
+    "crates/hc-audio-receiver",
+    "crates/hc-nearby",
+    "crates/hc-storage",
+    "crates/hc-offline-map",
+    "crates/hc-account",
+    "crates/hc-mirror",
+    "crates/hc-clipboard",
+    "crates/hc-runtime",
+    "crates/hc-core",
+    "crates/hc-discovery",
+    "crates/hc-protocol",
+    "crates/hc-identity",
+    "crates/hc-transport",
+    "crates/hc-transfer",
+    "crates/hc-cloud",
+    "crates/hc-app",
+]
+
+[workspace.package]
+edition = "2024"
+version = "0.1.0"
+license = "MIT"

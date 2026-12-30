@@ -1,0 +1,13 @@
+[package]
+name = "hc-identity"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[features]
+default = []
+# Isolated test-only identity provider; NEVER enabled in production binaries.
+test-utils = []
+
+[dependencies]
+thiserror = "2.0.21"

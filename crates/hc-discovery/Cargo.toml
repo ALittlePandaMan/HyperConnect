@@ -1,0 +1,17 @@
+[package]
+name = "hc-discovery"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+hc-core = { path = "../hc-core" }
+thiserror = "2.0.21"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61.2", features = [
+    "Win32_Foundation",
+    "Win32_NetworkManagement_IpHelper",
+    "Win32_NetworkManagement_Ndis",
+    "Win32_Networking_WinSock",
+] }

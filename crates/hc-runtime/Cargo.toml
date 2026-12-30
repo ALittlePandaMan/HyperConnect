@@ -1,0 +1,41 @@
+[package]
+name = "hc-runtime"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+semver = "1"
+mi-lan = {path="../../vendor/mi-lan"}
+tokio={version="1",features=["rt-multi-thread","sync","time","macros","net","io-util"]}
+anyhow="1"
+prost="0.14"
+sha2="0.10"
+regex="1"
+serde_json="1"
+httpdate = "1"
+image = {version="0.25.10", default-features=false, features=["png","jpeg","webp"]}
+reqwest = {version="0.12.28", default-features=false, features=["rustls-tls-native-roots"]}
+tempfile = "3"
+windows-sys={version="0.61.2",features=["Win32_Networking_WinSock","Win32_System_IO","Win32_System_SystemInformation","Win32_NetworkManagement_WiFi","Win32_NetworkManagement_IpHelper","Win32_NetworkManagement_Ndis","Win32_Foundation","Win32_Security_Cryptography"]}
+hc-storage={path="../hc-storage"}
+hc-discovery={path="../hc-discovery"}
+hc-identity={path="../hc-identity"}
+hc-core={path="../hc-core"}
+hc-protocol={path="../hc-protocol"}
+hc-cloud={path="../hc-cloud"}
+hc-transfer={path="../hc-transfer"}
+hc-transport={path="../hc-transport"}
+hc-account={path="../hc-account"}
+hc-mirror={path="../hc-mirror"}
+hc-clipboard={path="../hc-clipboard"}
+
+[target.'cfg(windows)'.dependencies]
+hc-nearby={path="../hc-nearby"}
+hc-audio-receiver = { path = "../hc-audio-receiver" }
+base64 = "0.22"
+uuid={version="1",features=["v4"]}
+
+[dev-dependencies]
+zip = { version = "9.10.1", default-features = false }
+hc-identity={path="../hc-identity",features=["test-utils"]}

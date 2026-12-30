@@ -1,0 +1,15 @@
+[package]
+name = "hc-transfer"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+tempfile="3"
+hc-core = { path = "../hc-core" }
+hc-protocol = { path = "../hc-protocol" }
+sha2 = "0.10.9"
+thiserror = "2.0.21"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61.2", features = ["Win32_Storage_FileSystem"] }

@@ -1,0 +1,75 @@
+name: Windows release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version in Cargo.toml, e.g. 0.1.0
+        type: string
+        required: true
+      publish:
+        description: Create a public release and tag after all checks pass
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.repository == 'ALittlePandaMan/HyperConnect' && github.ref == 'refs/heads/main'
+    runs-on: windows-2025
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Select stable Rust for Windows x64
+        run: rustup update stable --no-self-update
+      - name: Match the workspace version
+        shell: pwsh
+        run: |
+          ./scripts/Check-Version.ps1 -Version $env:VERSION
+      - name: Test workspace and build client
+        shell: pwsh
+        run: ./scripts/Verify-Windows.ps1
+      - name: Package the portable client
+        shell: pwsh
+        run: |
+          $name = "HyperConnect-v$env:VERSION-windows-x64"
+          New-Item -ItemType Directory -Path $name | Out-Null
+          Copy-Item target/release/hc-app.exe -Destination "$name/HyperConnect.exe"
+          Copy-Item LICENSE,THIRD_PARTY_NOTICES.md,README.md,README.en.md -Destination $name
+          Copy-Item docs -Recurse -Destination "$name/docs"
+          $notices = @(
+            'vendor/mi-lan', 'vendor/mi-proto', 'crates/hc-app/assets/tabler',
+            'crates/hc-audio-receiver', 'crates/hc-audio-receiver/vendor/mi-channel'
+          )
+          foreach ($path in $notices) {
+            New-Item -ItemType Directory -Path "$name/$path" -Force | Out-Null
+            Get-ChildItem -File -Path $path | Where-Object Name -in 'LICENSE','THIRD_PARTY_NOTICES.md','ORIGIN.md' |
+              Copy-Item -Destination "$name/$path"
+          }
+          Compress-Archive -Path "$name/*" -DestinationPath "$name.zip"
+          $hash = (Get-FileHash "$name.zip" -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  $name.zip" | Set-Content -Encoding ascii -Path "$name.zip.sha256"
+          Get-Content "$name.zip.sha256"
+      - name: Publish only after explicit dispatch
+        if: inputs.publish
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "v$env:VERSION"
+          $existing = gh api "repos/$env:GITHUB_REPOSITORY/git/matching-refs/tags/$tag" --jq '.[].ref'
+          if ($LASTEXITCODE -ne 0 -or $existing -contains "refs/tags/$tag") { throw 'Tag already exists or lookup failed' }
+          $file = "HyperConnect-$tag-windows-x64.zip"
+          gh release create $tag $file "$file.sha256" --target $env:GITHUB_SHA --title "HyperConnect $tag" --generate-notes

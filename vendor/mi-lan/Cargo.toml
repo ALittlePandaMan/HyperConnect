@@ -1,0 +1,27 @@
+[package]
+name="mi-lan"
+version="2.4.4"
+license="MIT"
+edition="2024"
+publish=false
+[dependencies]
+mi-proto={path="../mi-proto"}
+anyhow="1"
+base64="0.22"
+bytes="1"
+hex="0.4"
+prost="0.14"
+rand="0.8"
+serde={version="1",features=["derive"]}
+sha2="0.10"
+subtle="2"
+hkdf="0.12"
+p256={version="0.13",features=["ecdh"]}
+ring="0.17"
+kcp="0.6"
+uuid={version="1",features=["v4"]}
+tracing="0.1"
+tokio={version="1",features=["rt-multi-thread","sync","net","macros","fs","time","io-util"]}
+if-addrs="0.15"
+zeroize="1"
+image={version="0.25", default-features=false, features=["jpeg","png","webp"]}

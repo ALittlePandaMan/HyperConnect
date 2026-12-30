@@ -1,0 +1,33 @@
+# Cargo outputs and local toolchains
+/target/
+**/target/
+/.toolchain/
+/dist/
+
+# Local devices, account sessions and analysis
+/analysis/
+/data/
+/logs/
+/private/
+/assets/fonts/
+*.log
+*.dmp
+*.pdb
+*.sqlite*
+*.redb*
+*.pem
+*.pfx
+*.key
+*.env
+.env*
+*.har
+*.pcap*
+*.exe
+*.dll
+
+# Local editor settings
+.vs/
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

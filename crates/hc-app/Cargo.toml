@@ -1,0 +1,58 @@
+[package]
+name = "hc-app"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[features]
+local-check = []
+
+[dependencies]
+dirs = "6"
+jiff = "=0.2.46"
+tempfile="3"
+hc-runtime = {path="../hc-runtime"}
+hc-mirror = {path="../hc-mirror"}
+hc-storage = {path="../hc-storage"}
+hc-offline-map = { path = "../hc-offline-map" }
+hc-account = {path="../hc-account"}
+rfd = { version="0.17.2", default-features=false }
+anyhow = "1.0.105"
+gpui = { version = "=0.3.0", default-features = false, features = ["windows-manifest"] }
+gpui_platform = "=0.3.0"
+hc-cloud = { path = "../hc-cloud" }
+hc-core = { path = "../hc-core" }
+raw-window-handle = "0.6.2"
+unicode-segmentation = "1"
+pulldown-cmark = { version = "0.13.6", default-features = false }
+url = "2"
+smallvec = "1"
+image = {version="0.25.10", default-features=false, features=["png","gif"]}
+resvg = {version="=0.49.0", default-features=false}
+
+[target.'cfg(windows)'.dependencies]
+windows = { version="0.62.2", features=[
+    "Foundation","Media_Playback","Media_Core","Graphics_Imaging",
+    "Graphics_DirectX_Direct3D11","Storage_Streams","Win32_System_WinRT"
+] }
+windows-core = "0.62.2"
+windows-future = "0.3.2"
+windows-sys = { version = "0.61.2", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_Security",
+    "Win32_System_Com",
+    "Win32_System_Diagnostics_Debug",
+    "Win32_System_Registry",
+    "Win32_System_LibraryLoader",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+    "Win32_UI_Shell",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell_Common",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[build-dependencies]
+embed-resource = "3.0.12"
